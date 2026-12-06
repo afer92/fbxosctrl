@@ -15,7 +15,7 @@ Utilitaire en ligne de commande et bibliothèque Python permettant de surveiller
 
 ## Fonctionnalités
 
-- **Surveillance système et réseau** : Métriques en temps réel des informations matérielles, températures, temps de fonctionnement (`--sinfo`), statut Ethernet (`--einfo`) et liens xDSL/FTTH (`--linfo`).
+- **Surveillance système et réseau** : Métriques en temps réel des informations matérielles, températures, temps de fonctionnement (`--sinfo`), statut Ethernet (`--einfo`), liens xDSL/FTTH (`--linfo`) et configuration/délégations IPv6 (`--ipv6`).
 - **Gestion du Wi-Fi** : État et contrôle des radios Wi-Fi (`--wrstatus`, `--wron`, `--wroff`) ainsi que de la planification horaire (`--wpstatus`, `--wpon`, `--wpoff`).
 - **Réseau et contrôle d'accès** : Suivi des baux DHCP (`--dhcpleases`, `--dhcpstleases`), gestion ciblée ou en masse des redirections de ports (`--pfwd`, `--enable-pfwd`, `--disable-pfwd`, `--delete-pfwd`, `--load-yaml`) et restauration depuis une sauvegarde locale.
 - **Communications et répertoire** : Consultation du journal d'appels (`--clist`, `--cnew`), marquage des appels comme lus (`--cread`) et accès aux contacts (`--contacts`).
@@ -85,6 +85,9 @@ python3 fbxosctrl.py -c ~/.fbxosctrl --sinfo
 
 # État de la connexion Internet (FTTH / xDSL)
 python3 fbxosctrl.py -c ~/.fbxosctrl --linfo
+
+# Configuration IPv6 et préfixes délégués
+python3 fbxosctrl.py -c ~/.fbxosctrl --ipv6
 
 # État de la radio Wi-Fi
 python3 fbxosctrl.py -c ~/.fbxosctrl --wrstatus
@@ -180,6 +183,7 @@ ports:
 | `--sinfo` | Afficher les informations système, températures et temps de fonctionnement |
 | `--einfo` | Afficher l'état des ports Ethernet |
 | `--linfo` | Afficher les métriques de connexion xDSL / FTTH |
+| `--ipv6` | Afficher la configuration IPv6 et les préfixes délégués |
 | `--reboot` | Redémarrer le Freebox Server |
 
 ### Contrôle du Wi-Fi
