@@ -1702,6 +1702,9 @@ def main():
     ctrl.conf.load(want_regapp)
 
     rc = cli.dispatch(args)
+    if isinstance(rc, dict):
+        print(json.dumps(rc, sort_keys=True))
+        sys.exit(0)
 
     sys.exit(rc)
 
