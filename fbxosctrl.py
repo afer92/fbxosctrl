@@ -327,6 +327,29 @@ class FbxServiceConnection(FbxService):
         */ '''
         return True
 
+    def get_ipv6_delegations(self):
+        """Retrieve the IPv6 delegations (prefixes assigned to the router)"""
+        uri = '/connection/ipv6/config/'
+        resp = self._http.get(uri)
+
+        if self._conf.resp_as_json:
+            return resp.whole_content
+
+        print('IPv6 Configuration:')
+        print('  - Enabled:  {}'.format(resp.result.get('ipv6_enabled', False)))
+        print('  - Firewall: {}'.format(resp.result.get('ipv6_firewall', False)))
+        print('  - IPv6 LL:  {}'.format(resp.result.get('ipv6ll', 'Unknown')))
+        print('IPv6 Delegations:')
+        delegations = resp.result.get('delegations', [])
+        if not delegations:
+            print('  No IPv6 delegations found.')
+            return True
+
+        for deleg in delegations:
+            print('  - Prefix: {} | Next Hop: {}'.format(
+                deleg.get('prefix', 'Unknown'), deleg.get('next_hop') or 'N/A'))
+        return True
+
 
 class FbxServiceStorage(FbxService):
     """Storage domain."""
@@ -1560,6 +1583,13 @@ class FreeboxOSCli:
             default=argparse.SUPPRESS,
             action='store_true',
             help='display the line media (ADSL/Fiber) information')
+
+        group.add_argument(
+            '--ipv6',
+            default=argparse.SUPPRESS,
+            action='store_true',
+            help='display the IPv6 configuration and delegations')
+
         group.add_argument(
             '--dlist',
             default=argparse.SUPPRESS,
@@ -1607,6 +1637,7 @@ class FreeboxOSCli:
             'sinfo': self._ctrl.srv_system.get_system_info,
             'einfo': self._ctrl.srv_connection.get_line_ethernet_info,
             'linfo': self._ctrl.srv_connection.get_line_media_info,
+            'ipv6': self._ctrl.srv_connection.get_ipv6_delegations,
             'dlist': self._ctrl.srv_storage.get_connected_drives,
             'dspace': self._ctrl.srv_storage.get_storage_status,
             'tlist': self._ctrl.srv_download.get_downloads_list,
