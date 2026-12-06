@@ -15,7 +15,7 @@ Command-line utility and Python library to monitor and control a **Freebox OS** 
 
 ## Features
 
-- **System & Network Monitoring**: Real-time metrics for hardware info, temperatures, uptime (`--sinfo`), Ethernet status (`--einfo`), and xDSL/FTTH links (`--linfo`).
+- **System & Network Monitoring**: Real-time metrics for hardware info, temperatures, uptime (`--sinfo`), Ethernet status (`--einfo`), xDSL/FTTH links (`--linfo`), and IPv6 configuration/delegations (`--ipv6`).
 - **Wireless Management**: Status and control for Wi-Fi radios (`--wrstatus`, `--wron`, `--wroff`) and operational schedules (`--wpstatus`, `--wpon`, `--wpoff`).
 - **Network & Access Control**: DHCP lease tracking (`--dhcpleases`, `--dhcpstleases`), targeted or bulk port forwarding management (`--pfwd`, `--enable-pfwd`, `--disable-pfwd`, `--delete-pfwd`, `--load-yaml`), and local backup restoration.
 - **Communications & Directory**: Call log inspection (`--clist`, `--cnew`), marking calls as read (`--cread`), and contact browsing (`--contacts`).
@@ -85,6 +85,9 @@ python3 fbxosctrl.py -c ~/.fbxosctrl --sinfo
 
 # Internet connection status (FTTH / xDSL)
 python3 fbxosctrl.py -c ~/.fbxosctrl --linfo
+
+# IPv6 configuration and delegated prefixes
+python3 fbxosctrl.py -c ~/.fbxosctrl --ipv6
 
 # Wi-Fi radio status
 python3 fbxosctrl.py -c ~/.fbxosctrl --wrstatus
@@ -180,6 +183,7 @@ ports:
 | `--sinfo` | Display system information, temperatures, and uptime |
 | `--einfo` | Display Ethernet ports status |
 | `--linfo` | Display xDSL / FTTH line connection metrics |
+| `--ipv6` | Display IPv6 configuration and delegated prefixes |
 | `--reboot` | Reboot the Freebox Server |
 
 ### Wi-Fi Control
