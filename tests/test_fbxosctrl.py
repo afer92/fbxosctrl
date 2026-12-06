@@ -406,3 +406,71 @@ def test_delete_specific_port_forwardings_unknown_target_exits():
 
     assert exc_info.value.code == 1
     mock_delete.assert_not_called()
+
+
+def test_get_ipv6_delegations(capsys):
+    from types import SimpleNamespace
+    from fbxosctrl import FbxServiceConnection
+
+    payload = {
+        "success": True,
+        "result": {
+            "ipv6_enabled": True,
+            "ipv6_firewall": True,
+            "ipv6ll": "fe80::1234:5678:9abc:def0",
+            "delegations": [
+                {
+                    "prefix": "2a01:e0a:123:4560::/60",
+                    "next_hop": "fe80::abcd",
+                }
+            ],
+        },
+    }
+
+    fake_http = SimpleNamespace(
+        get=lambda uri: SimpleNamespace(
+            result=payload["result"], whole_content=payload
+        )
+    )
+    fake_conf = SimpleNamespace(resp_as_json=False)
+    conn = FbxServiceConnection(fake_http, fake_conf)
+
+    assert conn.get_ipv6_delegations() is True
+    out = capsys.readouterr().out
+    assert "Enabled:  True" in out
+    assert "Firewall: True" in out
+    assert "fe80::1234:5678:9abc:def0" in out
+    assert "2a01:e0a:123:4560::/60" in out
+    assert "fe80::abcd" in out
+
+    fake_conf.resp_as_json = True
+    assert conn.get_ipv6_delegations() == payload
+
+
+def test_get_ipv6_delegations_empty_and_cli():
+    from types import SimpleNamespace
+    from fbxosctrl import FbxServiceConnection, FreeboxOSCtrl, FreeboxOSCli
+
+    payload = {
+        "success": True,
+        "result": {
+            "ipv6_enabled": False,
+            "ipv6_firewall": False,
+            "ipv6ll": "fe80::1",
+            "delegations": [],
+        },
+    }
+
+    fake_http = SimpleNamespace(
+        get=lambda uri: SimpleNamespace(
+            result=payload["result"], whole_content=payload
+        )
+    )
+    fake_conf = SimpleNamespace(resp_as_json=False)
+    conn = FbxServiceConnection(fake_http, fake_conf)
+    assert conn.get_ipv6_delegations() is True
+
+    ctrl = FreeboxOSCtrl()
+    cli = FreeboxOSCli(ctrl)
+    args = cli.parse_args(["--ipv6"])
+    assert args.get("ipv6") is True
