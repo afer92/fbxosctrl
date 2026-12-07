@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-## - 2026-12-07
+## [2.7.0] - 2026-12-07
 
 ### IPv6 Configuration & Delegations (`--ipv6`) & Project Changelog
 
