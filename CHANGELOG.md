@@ -1,6 +1,9 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+---
+
+## [Unreleased]
 
 ---
 
@@ -17,8 +20,6 @@ All notable changes to this project will be documented in this file.
 
 #### Testing & CI
 - Expanded the `pytest` unit test suite to **21 passing tests**, adding coverage for `get_ipv6_delegations()` (text output, JSON mode, empty delegations, and CLI argument parsing).
-
-**Full Changelog**: [2.6.2 -> 2.7.0](https://github.com/afer92/fbxosctrl/compare/2.6.2...2.7.0)
 
 ---
 
@@ -39,9 +40,6 @@ All notable changes to this project will be documented in this file.
 #### Testing & CI
 - Expanded the `pytest` unit test suite to **19 passing tests**, covering targeted port forwarding resolution by ID/comment, unknown target error handling, and YAML export.
 
----
-
-**Full Changelog**: [2.6.1 -> 2.6.2](https://github.com/afer92/fbxosctrl/compare/2.6.1...2.6.2)
 
 ---
 
@@ -63,10 +61,6 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-**Full Changelog**: [2.6.0 -> 2.6.1](https://github.com/afer92/fbxosctrl/compare/2.6.0...2.6.1)
-
----
-
 ## [2.6.0] - 2026-12-02
 
 #### New Features
@@ -78,9 +72,6 @@ All notable changes to this project will be documented in this file.
 #### Testing & CI
 - Added unit tests in `tests/test_fbxosctrl.py` verifying YAML export formatting and compatibility with `--load-yaml`.
 
----
-
-**Full Changelog**: [2.5.1 -> 2.6.0](https://github.com/afer92/fbxosctrl/compare/2.5.1...2.6.0)
 
 ---
 
@@ -97,10 +88,6 @@ All notable changes to this project will be documented in this file.
 
 #### Testing & CI
 - Expanded the `pytest` unit test suite (now **14 passing tests**) to cover bulk port forwarding operations and YAML validation edge cases.
-
----
-
-**Full Changelog**:  [2.5.0 -> 2.5.1](https://github.com/afer92/fbxosctrl/compare/2.5.0...2.5.1)
 
 ---
 
@@ -156,3 +143,13 @@ All notable changes to this project will be documented in this file.
 - @afer92 made their first contribution in https://github.com/afer92/fbxosctrl/pull/1
 
 **Full Changelog**: https://github.com/afer92/fbxosctrl/compare/2.4.2...2.4.6
+
+[Unreleased]: https://github.com/afer92/fbxosctrl/compare/2.7.0...HEAD
+[2.7.0]: https://github.com/afer92/fbxosctrl/compare/2.6.2...2.7.0
+[2.6.2]: https://github.com/afer92/fbxosctrl/compare/2.6.1...2.6.2
+[2.6.1]: https://github.com/afer92/fbxosctrl/compare/2.6.0...2.6.1
+[2.6.0]: https://github.com/afer92/fbxosctrl/compare/2.5.1...2.6.0
+[2.5.1]: https://github.com/afer92/fbxosctrl/compare/2.5.0...2.5.1
+[2.5.0]: https://github.com/afer92/fbxosctrl/compare/2.4.7...2.5.0
+[2.4.7]: https://github.com/afer92/fbxosctrl/compare/2.4.6...2.4.7
+[2.4.6]: https://github.com/afer92/fbxosctrl/compare/2.4.2...2.4.6
