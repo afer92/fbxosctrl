@@ -261,9 +261,13 @@ pytest -v
 - Consultez [CONTRIBUTING.md](CONTRIBUTING.md) pour l'installation locale, les vérifications `flake8` / `pytest` et la convention de commits.
 - Consultez [CHANGELOG.fr.md](CHANGELOG.fr.md) (ou [CHANGELOG.md](CHANGELOG.md) en anglais) pour l'historique des versions.
 
+---
+
 ## Crédits et remerciements
 
 * **Projet original :** [skimpax/fbxosctrl](https://github.com/skimpax/fbxosctrl) — Créé et maintenu par **skimpax**. Ce fork s'appuie sur son implémentation initiale du client API REST Freebox OS.
+
+---
 
 ## Licence
 
