@@ -1,11 +1,11 @@
 # fbxosctrl
 
-🇬🇧 **English** | 🇫🇷 **[Français](README.fr.md)**
-
 [![GitHub Release](https://shields.io/github/v/release/afer92/fbxosctrl?style=flat-square&logo=github)](https://github.com/afer92/fbxosctrl/releases)
 [![Lint & Tests (flake8 + pytest)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml/badge.svg)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml)
 [![Python 3.8+](https://shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![License: GPL](https://shields.io/badge/License-GPL-green.svg?style=flat-square)](https://gnu.org)
+
+🇬🇧 **English** | 🇫🇷 **[Français](README.fr.md)**
 
 📋 [Changelog](CHANGELOG.md) ([FR](CHANGELOG.fr.md)) · 🤝 [Contributing](CONTRIBUTING.md)
 
