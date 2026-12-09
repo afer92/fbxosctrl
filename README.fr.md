@@ -1,15 +1,17 @@
 # fbxosctrl
 
+
+[![GitHub Release](https://shields.io/github/v/release/afer92/fbxosctrl?style=flat-square&logo=github)](https://github.com/afer92/fbxosctrl/releases)
+[![Lint & Tests (flake8 + pytest)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml/badge.svg)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml)
+[![Python 3.8+](https://shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![License: GPL](https://shields.io/badge/License-GPL-green.svg?style=flat-square)](https://gnu.org)
 🇬🇧 [English](README.md) | 🇫🇷 **Français**
 
 Utilitaire en ligne de commande et bibliothèque Python permettant de surveiller et de contrôler un serveur **Freebox OS** (Freebox Révolution, Pop, Delta, Ultra) via son API REST locale.
 
 > **Note :** Ce dépôt est un fork de [skimpax/fbxosctrl](https://github.com/skimpax/fbxosctrl), créé à l'origine par **skimpax**.
 
-[![GitHub Release](https://shields.io/github/v/release/afer92/fbxosctrl?style=flat-square&logo=github)](https://github.com/afer92/fbxosctrl/releases)
-[![Lint & Tests (flake8 + pytest)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml/badge.svg)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml)
-[![Python 3.8+](https://shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![License: GPL](https://shields.io/badge/License-GPL-green.svg?style=flat-square)](https://gnu.org)
+📋 [Changelog](CHANGELOG.md) ([FR](CHANGELOG.fr.md)) · 🤝 [Contributing](CONTRIBUTING.md)
 
 ---
 
@@ -253,6 +255,11 @@ pytest -v
 ```
 
 ---
+
+## Contribution et journal des modifications
+
+- Consultez [CONTRIBUTING.md](CONTRIBUTING.md) pour l'installation locale, les vérifications `flake8` / `pytest` et la convention de commits.
+- Consultez [CHANGELOG.fr.md](CHANGELOG.fr.md) (ou [CHANGELOG.md](CHANGELOG.md) en anglais) pour l'historique des versions.
 
 ## Crédits et remerciements
 
