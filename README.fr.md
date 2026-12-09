@@ -8,11 +8,11 @@
 
 🇬🇧 [English](README.md) | 🇫🇷 **Français**
 
+📋 [Changelog](CHANGELOG.md) ([FR](CHANGELOG.fr.md)) · 🤝 [Contributing](CONTRIBUTING.md)
+
 Utilitaire en ligne de commande et bibliothèque Python permettant de surveiller et de contrôler un serveur **Freebox OS** (Freebox Révolution, Pop, Delta, Ultra) via son API REST locale.
 
 > **Note :** Ce dépôt est un fork de [skimpax/fbxosctrl](https://github.com/skimpax/fbxosctrl), créé à l'origine par **skimpax**.
-
-📋 [Changelog](CHANGELOG.md) ([FR](CHANGELOG.fr.md)) · 🤝 [Contributing](CONTRIBUTING.md)
 
 ---
 
