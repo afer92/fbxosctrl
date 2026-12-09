@@ -135,7 +135,7 @@ def upsert_release(
 
     if links:
         versions = re.findall(r"(?m)^## \[([^\]]+)\]", new_rest)
-        repo_url = f"https://github.com{REPO}"
+        repo_url = f"https://github.com/{REPO}"
         if "Unreleased" in links and versions:
             links["Unreleased"] = f"{repo_url}/compare/{raw_tag}...HEAD"
         if ver in versions:
