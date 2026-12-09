@@ -1,0 +1,44 @@
+name: Sync Changelogs
+
+on:
+  release:
+    types: [published, edited]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-changelogs-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: ${{ !github.event.release.draft && !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update CHANGELOG.md and CHANGELOG.fr.md
+        run: python3 .github/workflows/scripts/sync_changelogs.py
+
+      - name: Commit and push
+        env:
+          REL_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add CHANGELOG.md CHANGELOG.fr.md
+          if git diff --cached --quiet; then
+            echo "Changelogs déjà à jour."
+            exit 0
+          fi
+          git commit -m "docs(changelog): sync ${REL_TAG} [skip ci]"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
