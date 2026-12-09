@@ -5,6 +5,7 @@
 [![Lint & Tests (flake8 + pytest)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml/badge.svg)](https://github.com/afer92/fbxosctrl/actions/workflows/lint.yml)
 [![Python 3.8+](https://shields.io/badge/python-3.8+-blue.svg?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![License: GPL](https://shields.io/badge/License-GPL-green.svg?style=flat-square)](https://gnu.org)
+
 🇬🇧 [English](README.md) | 🇫🇷 **Français**
 
 Utilitaire en ligne de commande et bibliothèque Python permettant de surveiller et de contrôler un serveur **Freebox OS** (Freebox Révolution, Pop, Delta, Ultra) via son API REST locale.
